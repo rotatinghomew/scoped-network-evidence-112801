@@ -1,0 +1,321 @@
+[
+  {
+    "kind": "segment",
+    "origin": "probe",
+    "ref": "cap-1",
+    "data": {
+      "node": "n-east",
+      "local_flow": "flow-2",
+      "interval": [
+        50,
+        82
+      ],
+      "header_hex": "4500001c000000004011",
+      "bytes": 20144
+    }
+  },
+  {
+    "kind": "segment",
+    "origin": "probe",
+    "ref": "cap-2",
+    "data": {
+      "node": "n-shared",
+      "local_flow": "flow-7",
+      "interval": [
+        71,
+        88
+      ],
+      "header_hex": "45000020000000004011",
+      "bytes": 6345
+    }
+  },
+  {
+    "kind": "segment",
+    "origin": "probe",
+    "ref": "cap-3",
+    "data": {
+      "node": "n-east",
+      "local_flow": "flow-9",
+      "interval": [
+        55,
+        63
+      ],
+      "header_hex": "45000028000000004006",
+      "bytes": 14901
+    }
+  },
+  {
+    "kind": "segment",
+    "origin": "probe",
+    "ref": "cap-4",
+    "data": {
+      "node": "n-shared",
+      "local_flow": "flow-11",
+      "interval": [
+        72,
+        88
+      ],
+      "header_hex": "45000022000000004011",
+      "bytes": 2833
+    }
+  },
+  {
+    "kind": "ownership",
+    "origin": "venue",
+    "ref": "own-1",
+    "data": {
+      "segment": "cap-1",
+      "interval": [
+        50,
+        82
+      ],
+      "org": "uplink-a",
+      "replaces": null
+    }
+  },
+  {
+    "kind": "ownership",
+    "origin": "venue",
+    "ref": "own-2",
+    "data": {
+      "segment": "cap-2",
+      "interval": [
+        71,
+        88
+      ],
+      "org": "uplink-a",
+      "replaces": null
+    }
+  },
+  {
+    "kind": "ownership",
+    "origin": "venue",
+    "ref": "own-3",
+    "data": {
+      "segment": "cap-3",
+      "interval": [
+        55,
+        63
+      ],
+      "org": "score",
+      "replaces": null
+    }
+  },
+  {
+    "kind": "ownership",
+    "origin": "venue",
+    "ref": "own-4",
+    "data": {
+      "segment": "cap-4",
+      "interval": [
+        72,
+        88
+      ],
+      "org": null,
+      "replaces": null
+    }
+  },
+  {
+    "kind": "link",
+    "origin": "venue",
+    "ref": "pair-a",
+    "data": {
+      "flow_ends": [
+        [
+          "n-east",
+          "flow-2"
+        ],
+        [
+          "n-shared",
+          "flow-7"
+        ]
+      ],
+      "interval": [
+        71,
+        82
+      ]
+    }
+  },
+  {
+    "kind": "request",
+    "origin": "desk",
+    "ref": "inc-a",
+    "data": {
+      "org": "uplink-a",
+      "interval": [
+        40,
+        100
+      ],
+      "levels": [
+        "stats",
+        "headers"
+      ],
+      "operator": "contact-a",
+      "reason": "媒体回传抖动"
+    }
+  },
+  {
+    "kind": "request",
+    "origin": "desk",
+    "ref": "inc-b",
+    "data": {
+      "org": "uplink-a",
+      "interval": [
+        60,
+        100
+      ],
+      "levels": [
+        "stats",
+        "headers"
+      ],
+      "operator": "contact-b",
+      "reason": "上联丢帧"
+    }
+  },
+  {
+    "kind": "request",
+    "origin": "desk",
+    "ref": "inc-c",
+    "data": {
+      "org": "score",
+      "interval": [
+        50,
+        100
+      ],
+      "levels": [
+        "stats",
+        "headers"
+      ],
+      "operator": "contact-c",
+      "reason": "计分链路排障"
+    }
+  },
+  {
+    "kind": "grant",
+    "origin": "venue",
+    "ref": "permit-a",
+    "data": {
+      "request": "inc-a",
+      "valid": [
+        90,
+        300
+      ],
+      "observations": [
+        "n-shared",
+        "n-east"
+      ],
+      "levels": [
+        "stats",
+        "headers"
+      ]
+    }
+  },
+  {
+    "kind": "grant",
+    "origin": "venue",
+    "ref": "permit-b",
+    "data": {
+      "request": "inc-b",
+      "valid": [
+        90,
+        360
+      ],
+      "observations": [
+        "n-shared",
+        "n-east"
+      ],
+      "levels": [
+        "stats",
+        "headers"
+      ]
+    }
+  },
+  {
+    "kind": "grant",
+    "origin": "venue",
+    "ref": "permit-c",
+    "data": {
+      "request": "inc-c",
+      "valid": [
+        102,
+        380
+      ],
+      "observations": [
+        "n-shared",
+        "n-east"
+      ],
+      "levels": [
+        "stats"
+      ]
+    }
+  },
+  {
+    "kind": "pickup",
+    "origin": "desk",
+    "ref": "try-a",
+    "data": {
+      "org": "uplink-a",
+      "request": "inc-a",
+      "release": "issued-a",
+      "segments": [
+        "cap-1",
+        "cap-2"
+      ],
+      "pickup_id": "ticket-91",
+      "at": 110
+    }
+  },
+  {
+    "kind": "cancel",
+    "origin": "desk",
+    "ref": "take-back",
+    "data": {
+      "request": "inc-b",
+      "reason": "另一条链路接管调查"
+    }
+  },
+  {
+    "kind": "ownership",
+    "origin": "venue",
+    "ref": "own-2b",
+    "data": {
+      "segment": "cap-2",
+      "interval": [
+        71,
+        88
+      ],
+      "org": "score",
+      "replaces": "own-2"
+    }
+  },
+  {
+    "kind": "pickup",
+    "origin": "desk",
+    "ref": "try-a2",
+    "data": {
+      "org": "uplink-a",
+      "request": "inc-a",
+      "release": "issued-a",
+      "segments": [
+        "cap-2"
+      ],
+      "pickup_id": "ticket-92",
+      "at": 140
+    }
+  },
+  {
+    "kind": "pickup",
+    "origin": "desk",
+    "ref": "try-c",
+    "data": {
+      "org": "score",
+      "request": "inc-c",
+      "release": "issued-c",
+      "segments": [
+        "cap-2"
+      ],
+      "pickup_id": "ticket-93",
+      "at": 145
+    }
+  }
+]

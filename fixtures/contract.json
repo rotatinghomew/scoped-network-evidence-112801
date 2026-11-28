@@ -1,0 +1,34 @@
+{
+  "origins_by_kind": {
+    "segment": [
+      "probe"
+    ],
+    "ownership": [
+      "venue"
+    ],
+    "link": [
+      "venue"
+    ],
+    "request": [
+      "desk"
+    ],
+    "grant": [
+      "venue"
+    ],
+    "pickup": [
+      "desk"
+    ],
+    "cancel": [
+      "desk"
+    ]
+  },
+  "fields": {
+    "segment": "设备捕获的片段。node 标识捕获设备，local_flow 是该设备本地会话名，header_hex 是演练可交付的截断头字节，bytes 是同一观察窗口内累计量。",
+    "ownership": "场馆核实的归属区间。org 为 null 代表归属待查。segment 指向原始捕获。replaces 指向被更正的归属事实。",
+    "link": "维护方确认两端观察属于同一网络会话的证据。flow_ends 每项由设备和局部会话名构成，interval 是成立范围。",
+    "request": "申请方提交的故障资料请求。levels 中 stats 只要累计数量，headers 包含有关包头。operator 负责补救并能查看对应组织的交接。",
+    "grant": "值班承担的授权。levels 分别授予，不因申请里有该项便自动获得。valid 是领取许可时段，observations 是降至可交付范围的捕获位置。",
+    "pickup": "领取请求。release 是向受领方发出的清单引用，segments 是实际要领的片段集合；同一次领取用 pickup_id 标识。",
+    "cancel": "停止申请方的继续领取。reason 是本地事由。"
+  }
+}
