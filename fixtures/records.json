@@ -11,7 +11,8 @@
         82
       ],
       "header_hex": "4500001c0000000040118e9ac000020ac633643501bb143200080000",
-      "bytes": 20144
+      "bytes": 20144,
+      "direction": "egress"
     }
   },
   {
@@ -26,7 +27,8 @@
         88
       ],
       "header_hex": "450000200000000040118e66c0000222cb00710a01bb1432000c0000",
-      "bytes": 6345
+      "bytes": 6345,
+      "direction": "ingress"
     }
   },
   {
@@ -41,7 +43,8 @@
         63
       ],
       "header_hex": "450000280000000040060000c0000265c633646501bb13",
-      "bytes": 14901
+      "bytes": 14901,
+      "direction": "egress"
     }
   },
   {
@@ -56,7 +59,53 @@
         88
       ],
       "header_hex": "450000220000000140110000c0000222c6336435",
-      "bytes": 2833
+      "bytes": 2833,
+      "direction": "ingress"
+    }
+  },
+  {
+    "kind": "coverage",
+    "origin": "probe",
+    "ref": "vis-a",
+    "data": {
+      "node": "n-east",
+      "direction": "egress",
+      "interval": [
+        48,
+        100
+      ],
+      "continuous": true,
+      "uncertainty_ms": 12
+    }
+  },
+  {
+    "kind": "coverage",
+    "origin": "probe",
+    "ref": "vis-b",
+    "data": {
+      "node": "n-shared",
+      "direction": "ingress",
+      "interval": [
+        67,
+        84
+      ],
+      "continuous": true,
+      "uncertainty_ms": 19
+    }
+  },
+  {
+    "kind": "coverage",
+    "origin": "probe",
+    "ref": "vis-c",
+    "data": {
+      "node": "n-shared",
+      "direction": "ingress",
+      "interval": [
+        84,
+        98
+      ],
+      "continuous": false,
+      "uncertainty_ms": 19
     }
   },
   {
@@ -266,6 +315,44 @@
     }
   },
   {
+    "kind": "judgment",
+    "origin": "desk",
+    "ref": "finding-1",
+    "data": {
+      "org": "uplink-a",
+      "request": "inc-a",
+      "release": "issued-a",
+      "basis": [
+        "cap-1",
+        "cap-2"
+      ],
+      "claim": "matched",
+      "interval": [
+        72,
+        80
+      ]
+    }
+  },
+  {
+    "kind": "judgment",
+    "origin": "desk",
+    "ref": "finding-2",
+    "data": {
+      "org": "uplink-a",
+      "request": "inc-a",
+      "release": "issued-a",
+      "basis": [
+        "cap-1",
+        "cap-2"
+      ],
+      "claim": "loss",
+      "interval": [
+        84,
+        88
+      ]
+    }
+  },
+  {
     "kind": "cancel",
     "origin": "desk",
     "ref": "take-back",
@@ -316,6 +403,25 @@
       ],
       "pickup_id": "ticket-93",
       "at": 145
+    }
+  },
+  {
+    "kind": "judgment",
+    "origin": "desk",
+    "ref": "finding-retry",
+    "data": {
+      "org": "uplink-a",
+      "request": "inc-a",
+      "release": "issued-a",
+      "basis": [
+        "cap-1",
+        "cap-2"
+      ],
+      "claim": "matched",
+      "interval": [
+        72,
+        80
+      ]
     }
   }
 ]

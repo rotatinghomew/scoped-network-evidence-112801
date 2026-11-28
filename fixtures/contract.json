@@ -20,6 +20,12 @@
     ],
     "cancel": [
       "desk"
+    ],
+    "coverage": [
+      "probe"
+    ],
+    "judgment": [
+      "desk"
     ]
   },
   "fields": {
@@ -29,6 +35,8 @@
     "request": "申请方提交的故障资料请求。levels 中 stats 只要累计数量，headers 包含有关包头。operator 负责补救并能查看对应组织的交接。",
     "grant": "值班承担的授权。levels 分别授予，不因申请里有该项便自动获得。valid 是领取许可时段，observations 是降至可交付范围的捕获位置。",
     "pickup": "领取请求。release 是向受领方发出的清单引用，segments 是实际要领的片段集合；同一次领取用 pickup_id 标识。",
-    "cancel": "停止申请方的继续领取。reason 是本地事由。"
+    "cancel": "结束一次协查的继续领取。reason 是本地事由。",
+    "coverage": "观测点对方向与半开时间区间的捕获覆盖说明。continuous 为该点是否持续可见，uncertainty_ms 是该点时钟误差界。",
+    "judgment": "排障方提交的线路判断。claim 为 matched、before 或 loss。basis 为所引用的实际片段，interval 划定声称的发生范围。不同观测点才构成独立见证。"
   }
 }
